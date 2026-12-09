@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USDC - Corporate Cricket Championship 2027 | Registration</title>
+<style>
+  :root { --green:#0b6e4f; --green-dark:#08513a; --pitch:#c9a96e; --ball:#b3202a; --bg:#f2f6f4; --border:#d5ddd9; --err:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:#1f2d27; }
+
+  /* ---------- HERO ---------- */
+  .hero { position:relative; overflow:hidden; color:#fff; text-align:center; padding:46px 16px 70px;
+          background: radial-gradient(ellipse at 50% 120%, #1a8f68 0%, var(--green) 45%, var(--green-dark) 100%); }
+  .hero::before { content:""; position:absolute; inset:0;
+          background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 60px, transparent 60px 120px); }
+  .hero-inner { position:relative; z-index:2; max-width:900px; margin:0 auto; }
+  .hero h1 { margin:10px 0 8px; font-size:34px; letter-spacing:.5px; }
+  .hero p.tag { margin:0; font-size:16px; opacity:.92; }
+  .hero-art { display:flex; justify-content:center; align-items:flex-end; gap:18px; }
+  .hero .deco-ball { position:absolute; z-index:1; opacity:.18; }
+  .hero .deco-ball.b1 { width:120px; top:-30px; left:-30px; }
+  .hero .deco-ball.b2 { width:90px; bottom:-20px; right:6%; }
+  .hero .deco-stumps { position:absolute; z-index:1; width:70px; bottom:0; left:7%; opacity:.25; }
+
+  .wrap { max-width:900px; margin:-36px auto 40px; padding:0 16px; position:relative; z-index:3; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.06); padding:22px; margin-bottom:18px; }
+  .card h2 { margin:0 0 16px; font-size:18px; color:var(--green); display:flex; align-items:center; gap:8px; }
+  .card h2 svg { width:22px; height:22px; flex-shrink:0; }
+
+  /* ---------- ABOUT ---------- */
+  .about p { line-height:1.6; margin:0 0 14px; }
+  .rules { margin:0; padding-left:0; list-style:none; }
+  .rules li { position:relative; padding:6px 0 6px 28px; line-height:1.5; font-size:14px; }
+  .rules li::before { content:""; position:absolute; left:4px; top:11px; width:12px; height:12px; border-radius:50%;
+          background:var(--ball); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+
+  /* ---------- FORM ---------- */
+  .badge { background:var(--green); color:#fff; font-size:12px; padding:3px 9px; border-radius:20px; }
+  .badge.sub { background:#e67e22; }
+  .badge.cap { background:var(--ball); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid { grid-template-columns:1fr; } .hero h1 { font-size:26px; } }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; }
+  label .req { color:var(--err); }
+  input[type=text], input[type=email], input[type=tel] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
+  input:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(11,110,79,.15); }
+  input.invalid { border-color:var(--err); }
+  .msg { font-size:12px; color:var(--err); min-height:14px; margin-top:3px; }
+
+  /* ---------- DECLARATION ---------- */
+  .declaration { border-left:5px solid var(--green); }
+  .decl-text { background:#f8faf9; border:1px solid #e3ebe7; border-radius:8px; padding:14px 16px; font-size:14px; line-height:1.6; }
+  .decl-text ol { margin:8px 0 0; padding-left:20px; }
+  .decl-text li { margin-bottom:4px; }
+  .agree { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:14px; font-weight:600; cursor:pointer; }
+  .agree input { width:20px; height:20px; margin-top:1px; accent-color:var(--green); flex-shrink:0; cursor:pointer; }
+  .agree.invalid { color:var(--err); }
+
+  button { background:var(--green); color:#fff; border:0; border-radius:8px; padding:14px 28px; font-size:16px; font-weight:600; cursor:pointer; width:100%; }
+  button:hover { background:var(--green-dark); }
+  button:disabled { background:#8aa89c; cursor:not-allowed; }
+  .alert { padding:14px 16px; border-radius:8px; margin-bottom:18px; display:none; }
+  .alert.error { display:block; background:#fdecea; color:var(--err); border:1px solid #f5c6c0; }
+  .success { text-align:center; padding:40px 20px; }
+  .success h2 { justify-content:center; }
+  .regid { font-size:22px; font-weight:700; color:var(--green); margin:10px 0; }
+  footer { text-align:center; font-size:12px; color:#6b7d75; padding:0 16px 30px; }
+
+  /* ---------- STEPPER ---------- */
+  .stepper-card { padding:18px 22px 14px; }
+  .stepper { display:flex; justify-content:space-between; }
+  .stepper .s { flex:1; text-align:center; cursor:default; }
+  .stepper .dot { width:34px; height:34px; margin:0 auto 6px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+          font-weight:700; font-size:14px; background:#e6ece9; color:#6b7d75; border:2px solid #e6ece9; transition:.2s; }
+  .stepper .lbl { font-size:12px; color:#6b7d75; font-weight:600; }
+  .stepper .s.now .dot { background:#fff; color:var(--green); border-color:var(--green); box-shadow:0 0 0 4px rgba(11,110,79,.15); }
+  .stepper .s.now .lbl { color:var(--green); }
+  .stepper .s.done { cursor:pointer; }
+  .stepper .s.done .dot { background:var(--green); border-color:var(--green); color:#fff; }
+  .stepper .s.done .dot { font-size:0; }
+  .stepper .s.done .dot::after { content:"\2713"; font-size:16px; }
+  .progress { height:6px; background:#e6ece9; border-radius:4px; margin-top:12px; overflow:hidden; }
+  .progress .bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),#1a8f68); transition:width .3s; }
+  @media (max-width:640px){ .stepper .lbl { display:none; } .stepper .dot { width:28px; height:28px; } }
+
+  .step { display:none; animation:fade .3s ease; }
+  .step.active { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .step-no { font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:#8a9b93; }
+  .step-head h2 { margin-top:4px; }
+  .player-block + .player-block { margin-top:18px; padding-top:18px; border-top:1px dashed var(--border); }
+  .player-title { font-weight:700; color:var(--green-dark); margin-bottom:12px; }
+
+  .nav { display:flex; gap:12px; margin-bottom:20px; }
+  .nav button { flex:1; }
+  .btn-back { background:#fff; color:var(--green); border:2px solid var(--green); }
+  .btn-back:hover { background:#eef6f2; }
+
+  .review-team { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .review-team div { background:#eef6f2; border-radius:8px; padding:10px 12px; }
+  .review-team span { display:block; font-size:11px; text-transform:uppercase; color:#5b7369; letter-spacing:.5px; }
+  .table-wrap { overflow-x:auto; margin-bottom:6px; }
+  .review-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .review-table th { background:var(--green); color:#fff; text-align:left; padding:8px; }
+  .review-table td { padding:8px; border-bottom:1px solid #e6ece9; }
+  .review-table tr:nth-child(even) td { background:#f8faf9; }
+  .hint { font-size:12px; color:#6b7d75; margin:4px 0 16px; }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG drawings -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ball" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#b3202a"/>
+      <circle cx="50" cy="50" r="46" fill="url(#shine)"/>
+      <path d="M22 16 C42 38 42 62 22 84" stroke="#f5e6c8" stroke-width="3" fill="none"/>
+      <path d="M30 13 C50 36 50 64 30 87" stroke="#f5e6c8" stroke-width="3" fill="none"/>
+      <path d="M26 24 l6 -3 M28 34 l7 -2 M29 44 l7 -1 M29 56 l7 1 M28 66 l7 2 M26 76 l6 3" stroke="#f5e6c8" stroke-width="2"/>
+    </symbol>
+    <radialGradient id="shine" cx="35%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="bat" viewBox="0 0 60 220">
+      <rect x="24" y="0" width="12" height="70" rx="5" fill="#2b2b2b"/>
+      <path d="M24 10 h12 M24 20 h12 M24 30 h12 M24 40 h12 M24 50 h12 M24 60 h12" stroke="#555" stroke-width="2"/>
+      <path d="M22 68 h16 l4 10 h-24 z" fill="#d8b98a"/>
+      <path d="M8 78 h44 v128 q0 12 -12 12 h-20 q-12 0 -12 -12 z" fill="#e9cf9f"/>
+      <path d="M30 82 v130" stroke="#c9a96e" stroke-width="3"/>
+      <rect x="10" y="100" width="40" height="18" fill="#0b6e4f" opacity=".85"/>
+    </symbol>
+    <symbol id="stumps" viewBox="0 0 80 140">
+      <rect x="8" y="14" width="9" height="126" rx="3" fill="#f3e3c3"/>
+      <rect x="35.5" y="14" width="9" height="126" rx="3" fill="#f3e3c3"/>
+      <rect x="63" y="14" width="9" height="126" rx="3" fill="#f3e3c3"/>
+      <rect x="6" y="8" width="34" height="6" rx="3" fill="#d9b77e"/>
+      <rect x="40" y="8" width="34" height="6" rx="3" fill="#d9b77e"/>
+    </symbol>
+    <symbol id="trophy" viewBox="0 0 100 100">
+      <path d="M28 10 h44 v22 a22 22 0 0 1 -44 0 z" fill="#f4c430"/>
+      <path d="M28 16 h-12 a12 12 0 0 0 14 18 M72 16 h12 a12 12 0 0 1 -14 18" stroke="#f4c430" stroke-width="5" fill="none"/>
+      <rect x="45" y="54" width="10" height="16" fill="#e0aa1e"/>
+      <rect x="32" y="70" width="36" height="10" rx="2" fill="#f4c430"/>
+      <rect x="26" y="80" width="48" height="10" rx="2" fill="#8a5a2b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="hero">
+  <svg class="deco-ball b1"><use href="#ball"/></svg>
+  <svg class="deco-ball b2"><use href="#ball"/></svg>
+  <svg class="deco-stumps" viewBox="0 0 80 140"><use href="#stumps"/></svg>
+  <div class="hero-inner">
+    <div class="hero-art">
+      <svg width="34" height="124" viewBox="0 0 60 220" style="transform:rotate(-18deg)"><use href="#bat"/></svg>
+      <svg width="74" height="74" viewBox="0 0 100 100"><use href="#trophy"/></svg>
+      <svg width="34" height="124" viewBox="0 0 60 220" style="transform:rotate(18deg) scaleX(-1)"><use href="#bat"/></svg>
+    </div>
+    <h1>USDC - Corporate Cricket Championship 2027!</h1>
+    <p class="tag">Bring your team, bring your game. Register now!</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- PROGRESS STEPPER -->
+  <div class="card stepper-card">
+    <div class="stepper" id="stepper"></div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+  </div>
+
+  <div id="alertBox" class="alert"></div>
+
+  <form id="regForm" novalidate>
+
+    <!-- SECTION 1: ABOUT -->
+    <div class="step card about" data-title="About">
+      <div class="step-head"><span class="step-no">Section 1 of 6</span>
+        <h2><svg viewBox="0 0 100 100"><use href="#ball"/></svg> About the Championship</h2></div>
+      <p>
+        We are excited to announce the <b>USDC - Corporate Cricket Championship 2027</b>, a celebration of teamwork,
+        sportsmanship and friendly competition. Form a team with your colleagues, represent your department and
+        compete for the champions' trophy. Whether you are a seasoned player or picking up a bat for the first
+        time, everyone is welcome to join the fun!
+      </p>
+      <ul class="rules">
+        <li>Each team must have <b>5 players and 1 substitute</b>. All six must be current employees.</li>
+        <li>An employee can be registered with <b>only one team</b>.</li>
+        <li>The <b>Team Captain</b> is the point of contact for all tournament communication.</li>
+        <li>Match format, overs and schedule will be shared with captains after registration closes.</li>
+        <li>The decision of the organising committee on all matters will be final.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 2: TEAM -->
+    <div class="step card" data-title="Team">
+      <div class="step-head"><span class="step-no">Section 2 of 6</span>
+        <h2><svg viewBox="0 0 80 140"><use href="#stumps"/></svg> Team Information</h2></div>
+      <div class="grid">
+        <div>
+          <label>Team Name <span class="req">*</span></label>
+          <input type="text" id="teamName" maxlength="50" required>
+          <div class="msg"></div>
+        </div>
+        <div>
+          <label>Department <span class="req">*</span></label>
+          <input type="text" id="department" maxlength="60" required>
+          <div class="msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: CAPTAIN -->
+    <div class="step card" data-title="Captain" data-players="0">
+      <div class="step-head"><span class="step-no">Section 3 of 6</span>
+        <h2><svg viewBox="0 0 60 220" style="width:12px"><use href="#bat"/></svg> Team Captain <span class="badge cap">Captain</span></h2></div>
+      <div class="players"></div>
+    </div>
+
+    <!-- SECTION 4: PLAYERS 2-5 -->
+    <div class="step card" data-title="Players" data-players="1,2,3,4">
+      <div class="step-head"><span class="step-no">Section 4 of 6</span>
+        <h2><svg viewBox="0 0 60 220" style="width:12px"><use href="#bat"/></svg> Players 2 to 5</h2></div>
+      <div class="players"></div>
+    </div>
+
+    <!-- SECTION 5: SUBSTITUTE -->
+    <div class="step card" data-title="Substitute" data-players="5">
+      <div class="step-head"><span class="step-no">Section 5 of 6</span>
+        <h2><svg viewBox="0 0 60 220" style="width:12px"><use href="#bat"/></svg> Player 6 <span class="badge sub">Substitute</span></h2></div>
+      <div class="players"></div>
+    </div>
+
+    <!-- SECTION 6: REVIEW & DECLARATION -->
+    <div class="step card declaration" data-title="Declaration">
+      <div class="step-head"><span class="step-no">Section 6 of 6</span>
+        <h2><svg viewBox="0 0 100 100"><use href="#trophy"/></svg> Review &amp; Declaration</h2></div>
+      <div id="review"></div>
+      <div class="decl-text">
+        I, the Team Captain, on behalf of all members of my team, hereby declare that:
+        <ol>
+          <li>All the information provided in this form is true and correct to the best of my knowledge.</li>
+          <li>All players listed are current employees of the organisation and are participating voluntarily.</li>
+          <li>Every player is physically fit to participate and takes part at their own risk. The organisers will not be held responsible for any injury, loss or damage during the tournament.</li>
+          <li>Our team will follow the tournament rules, respect the umpires' decisions and maintain the spirit of fair play and sportsmanship at all times.</li>
+          <li>We consent to the use of photographs and videos taken during the tournament for internal communication.</li>
+        </ol>
+      </div>
+      <label class="agree" id="agreeLabel">
+        <input type="checkbox" id="declaration">
+        <span>I have read and agree to the above declaration on behalf of my team.</span>
+      </label>
+      <div class="msg" id="declMsg"></div>
+    </div>
+
+    <div class="nav">
+      <button type="button" class="btn-back" id="backBtn">&larr; Back</button>
+      <button type="button" class="btn-next" id="nextBtn">Next &rarr;</button>
+    </div>
+  </form>
+
+  <div id="successBox" class="card success" style="display:none">
+    <svg width="90" height="90" viewBox="0 0 100 100"><use href="#trophy"/></svg>
+    <h2>Registration Successful!</h2>
+    <p>Your team is in. Get your pads on!</p>
+    <div class="regid" id="regIdText"></div>
+    <p>A confirmation email has been sent to the team captain.</p>
+  </div>
+</div>
+
+<footer>For queries, contact the HR Team.</footer>
+
+<script>
+  // Paste your Apps Script Web App /exec URL here
+  const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+  const ROLES = ['Team Captain', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6 (Substitute)'];
+
+  const steps = [...document.querySelectorAll('.step')];
+  let current = 0;
+
+  // ---- Build player fields inside their sections ----
+  steps.forEach(st => {
+    if (!st.dataset.players) return;
+    const idxs = st.dataset.players.split(',').map(Number);
+    const holder = st.querySelector('.players');
+    idxs.forEach(i => {
+      const sub = idxs.length > 1 ? `<div class="player-title">${ROLES[i]}</div>` : '';
+      holder.insertAdjacentHTML('beforeend', `
+        <div class="player-block">${sub}
+          <div class="grid">
+            <div><label>Name <span class="req">*</span></label>
+              <input type="text" id="p${i}_name" maxlength="60"><div class="msg"></div></div>
+            <div><label>Employee ID <span class="req">*</span></label>
+              <input type="text" id="p${i}_empId" maxlength="20" style="text-transform:uppercase"><div class="msg"></div></div>
+            <div><label>Email ID <span class="req">*</span></label>
+              <input type="email" id="p${i}_email" maxlength="80"><div class="msg"></div></div>
+            <div><label>Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="p${i}_mobile" maxlength="10" inputmode="numeric"><div class="msg"></div></div>
+          </div>
+        </div>`);
+    });
+  });
+
+  // ---- Build stepper ----
+  const stepper = document.getElementById('stepper');
+  steps.forEach((st, i) => {
+    stepper.insertAdjacentHTML('beforeend',
+      `<div class="s" data-i="${i}"><div class="dot">${i + 1}</div><div class="lbl">${st.dataset.title}</div></div>`);
+  });
+
+  function showStep(n) {
+    current = n;
+    steps.forEach((st, i) => st.classList.toggle('active', i === n));
+    stepper.querySelectorAll('.s').forEach((s, i) => {
+      s.classList.toggle('done', i < n);
+      s.classList.toggle('now', i === n);
+    });
+    document.getElementById('progressBar').style.width = (n / (steps.length - 1) * 100) + '%';
+    document.getElementById('backBtn').style.display = n === 0 ? 'none' : '';
+    const next = document.getElementById('nextBtn');
+    if (n === 0) next.innerHTML = 'Start Registration &rarr;';
+    else if (n === steps.length - 1) next.innerHTML = 'Submit Registration';
+    else next.innerHTML = 'Next &rarr;';
+    if (n === steps.length - 1) buildReview();
+    document.getElementById('alertBox').className = 'alert';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Click a completed step in the bar to jump back to it
+  stepper.addEventListener('click', e => {
+    const s = e.target.closest('.s');
+    if (s && +s.dataset.i < current) showStep(+s.dataset.i);
+  });
+
+  // ---- Input helpers ----
+  document.querySelectorAll('input[type=tel]').forEach(el =>
+    el.addEventListener('input', () => el.value = el.value.replace(/\D/g, '').slice(0, 10)));
+  document.querySelectorAll('input[type=text],input[type=email],input[type=tel]').forEach(el =>
+    el.addEventListener('input', () => setErr(el, '')));
+  document.getElementById('declaration').addEventListener('change', () => setDeclErr(''));
+
+  function setErr(el, text) {
+    el.classList.toggle('invalid', !!text);
+    el.nextElementSibling.textContent = text;
+  }
+  function setDeclErr(text) {
+    document.getElementById('agreeLabel').classList.toggle('invalid', !!text);
+    document.getElementById('declMsg').textContent = text;
+  }
+  const val = id => document.getElementById(id).value.trim();
+
+  // ---- Validation for one section ----
+  function validateStep(n) {
+    const st = steps[n];
+    let ok = true, first = null;
+    const fail = (el, m) => { setErr(el, m); ok = false; if (!first) first = el; };
+
+    if (st.querySelector('#teamName')) {
+      ['teamName', 'department'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) fail(el, 'This field is required');
+      });
+    }
+
+    if (st.dataset.players) {
+      const idxs = st.dataset.players.split(',').map(Number);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, mobRe = /^[6-9]\d{9}$/;
+      // players entered in earlier sections, used for duplicate checks
+      const earlier = [0, 1, 2, 3, 4, 5].filter(i => i < idxs[0]);
+      const seen = { id: {}, email: {}, mobile: {} };
+      earlier.forEach(i => {
+        seen.id[val(`p${i}_empId`).toUpperCase()] = i;
+        seen.email[val(`p${i}_email`).toLowerCase()] = i;
+        seen.mobile[val(`p${i}_mobile`)] = i;
+      });
+
+      idxs.forEach(i => {
+        const n_ = document.getElementById(`p${i}_name`);
+        const id = document.getElementById(`p${i}_empId`);
+        const em = document.getElementById(`p${i}_email`);
+        const mo = document.getElementById(`p${i}_mobile`);
+
+        if (!n_.value.trim()) fail(n_, 'Name is required');
+
+        const idv = id.value.trim().toUpperCase();
+        if (!idv) fail(id, 'Employee ID is required');
+        else if (seen.id[idv] !== undefined) fail(id, `Same ID as ${ROLES[seen.id[idv]]}`);
+        else seen.id[idv] = i;
+
+        const emv = em.value.trim().toLowerCase();
+        if (!emv) fail(em, 'Email is required');
+        else if (!emailRe.test(emv)) fail(em, 'Enter a valid email');
+        else if (seen.email[emv] !== undefined) fail(em, `Same email as ${ROLES[seen.email[emv]]}`);
+        else seen.email[emv] = i;
+
+        const mov = mo.value.trim();
+        if (!mov) fail(mo, 'Mobile is required');
+        else if (!mobRe.test(mov)) fail(mo, 'Enter a valid 10-digit mobile number');
+        else if (seen.mobile[mov] !== undefined) fail(mo, `Same mobile as ${ROLES[seen.mobile[mov]]}`);
+        else seen.mobile[mov] = i;
+      });
+    }
+
+    if (st.querySelector('#declaration') && !document.getElementById('declaration').checked) {
+      setDeclErr('Please accept the declaration to continue');
+      ok = false; if (!first) first = document.getElementById('declaration');
+    }
+
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return ok;
+  }
+
+  // Re-check every section before submit (in case earlier data was edited)
+  function validateAll() {
+    for (let i = 0; i < steps.length; i++) {
+      if (!validateStep(i)) { if (i !== current) showStep(i); setTimeout(() => validateStep(i), 50); return false; }
+    }
+    return true;
+  }
+
+  // ---- Review summary ----
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function buildReview() {
+    let rows = ROLES.map((r, i) => `<tr><td>${r}</td><td>${esc(val(`p${i}_name`))}</td>
+      <td>${esc(val(`p${i}_empId`).toUpperCase())}</td><td>${esc(val(`p${i}_email`))}</td><td>${esc(val(`p${i}_mobile`))}</td></tr>`).join('');
+    document.getElementById('review').innerHTML = `
+      <div class="review-team"><div><span>Team Name</span><b>${esc(val('teamName'))}</b></div>
+        <div><span>Department</span><b>${esc(val('department'))}</b></div></div>
+      <div class="table-wrap"><table class="review-table">
+        <tr><th>Role</th><th>Name</th><th>Emp ID</th><th>Email</th><th>Mobile</th></tr>${rows}</table></div>
+      <p class="hint">Need to change something? Click a completed section in the bar above.</p>`;
+  }
+
+  function showAlert(text) {
+    const a = document.getElementById('alertBox');
+    a.className = 'alert error';
+    a.textContent = text;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- Navigation ----
+  document.getElementById('backBtn').addEventListener('click', () => showStep(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (!validateStep(current)) return;
+    if (current < steps.length - 1) showStep(current + 1);
+    else submitForm();
+  });
+  // Enter key moves to next section instead of submitting
+  document.getElementById('regForm').addEventListener('submit', e => { e.preventDefault(); document.getElementById('nextBtn').click(); });
+
+  async function submitForm() {
+    if (!validateAll()) return;
+    const payload = {
+      teamName: val('teamName'),
+      department: val('department'),
+      declaration: true,
+      players: ROLES.map((r, i) => ({
+        name: val(`p${i}_name`),
+        empId: val(`p${i}_empId`).toUpperCase(),
+        email: val(`p${i}_email`).toLowerCase(),
+        mobile: val(`p${i}_mobile`)
+      }))
+    };
+
+    const btn = document.getElementById('nextBtn');
+    btn.disabled = true; btn.textContent = 'Submitting...';
+    try {
+      // text/plain avoids the CORS preflight that Apps Script can't answer
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (out.status === 'success') {
+        document.getElementById('regForm').style.display = 'none';
+        document.querySelector('.stepper-card').style.display = 'none';
+        document.getElementById('regIdText').textContent = 'Registration ID: ' + out.regId;
+        document.getElementById('successBox').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showAlert(out.message || 'Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      showAlert('Could not connect to the server. Please check your internet and try again.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Submit Registration';
+    }
+  }
+
+  showStep(0);
+</script>
+</body>
+</html>
